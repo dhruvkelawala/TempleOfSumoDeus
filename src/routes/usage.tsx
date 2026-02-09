@@ -649,20 +649,29 @@ function UsagePage() {
         />
       </div>
 
+      {/* Note when limited data */}
+      {sessions.length === 0 && aggregates.byModel.length === 0 && (
+        <div className="rounded-xl border border-slate-800/50 bg-slate-900/30 p-4 opacity-0 animate-slide-in-up" style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}>
+          <p className="text-xs text-slate-500 font-mono">
+            ℹ️ Showing aggregate totals only. Detailed session and model breakdowns are computed separately.
+          </p>
+        </div>
+      )}
+
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column */}
         <div className="lg:col-span-2 space-y-6">
-          <SessionList sessions={sessions} delay={300} />
-          <DailyChart daily={aggregates.daily} delay={350} />
+          {sessions.length > 0 && <SessionList sessions={sessions} delay={300} />}
+          {aggregates.daily.length > 0 && <DailyChart daily={aggregates.daily} delay={350} />}
         </div>
         
         {/* Right Column */}
         <div className="space-y-6">
           <TokenBreakdown totals={totals} delay={400} />
-          <ByModelTable byModel={aggregates.byModel} delay={450} />
-          <ByProvider byProvider={aggregates.byProvider} delay={500} />
-          <MessagesSummary messages={aggregates.messages} delay={550} />
+          {aggregates.byModel.length > 0 && <ByModelTable byModel={aggregates.byModel} delay={450} />}
+          {aggregates.byProvider.length > 0 && <ByProvider byProvider={aggregates.byProvider} delay={500} />}
+          {aggregates.messages.total > 0 && <MessagesSummary messages={aggregates.messages} delay={550} />}
         </div>
       </div>
 
