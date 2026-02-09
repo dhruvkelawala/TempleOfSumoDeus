@@ -423,7 +423,49 @@ function DashboardPage() {
         </div>
       </div>
 
-      {/* Feature Cards */}
+      {/* Stats Section - Temple Overview */}
+      <div className="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 relative overflow-hidden">
+        {/* Decorative corner */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-amber-500/10 to-transparent rounded-bl-full" />
+        
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-lg font-heading font-semibold text-slate-200 mb-1">Temple Overview</h2>
+            <p className="text-sm text-slate-500 font-mono">Divine metrics and statistics</p>
+          </div>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/50">
+            <BarChart3 className="h-4 w-4 text-amber-400" />
+            <span className="text-xs font-mono text-slate-400">Live Data</span>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <StatCard
+            label="Blessings Today"
+            value={2483}
+            icon={Zap}
+            color="cyan"
+            delay={400}
+          />
+          <StatCard
+            label="Sacred Rituals"
+            value={12}
+            icon={Calendar}
+            color="amber"
+            delay={500}
+          />
+          <StatCard
+            label="Divine Health"
+            value={99}
+            suffix="%"
+            icon={Shield}
+            color="emerald"
+            delay={600}
+          />
+        </div>
+      </div>
+
+      {/* Feature Cards - Sacred Modules */}
       <div>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-heading font-semibold text-slate-200 flex items-center gap-2">
@@ -482,48 +524,6 @@ function DashboardPage() {
 
       {/* Trading Status Widget */}
       <Link to="/trading"><TradingWidget /></Link>
-
-      {/* Stats Section */}
-      <div className="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 relative overflow-hidden">
-        {/* Decorative corner */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-amber-500/10 to-transparent rounded-bl-full" />
-        
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-lg font-heading font-semibold text-slate-200 mb-1">Temple Overview</h2>
-            <p className="text-sm text-slate-500 font-mono">Divine metrics and statistics</p>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/50">
-            <BarChart3 className="h-4 w-4 text-amber-400" />
-            <span className="text-xs font-mono text-slate-400">Live Data</span>
-          </div>
-        </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <StatCard
-            label="Blessings Today"
-            value={2483}
-            icon={Zap}
-            color="cyan"
-            delay={400}
-          />
-          <StatCard
-            label="Sacred Rituals"
-            value={12}
-            icon={Calendar}
-            color="amber"
-            delay={500}
-          />
-          <StatCard
-            label="Divine Health"
-            value={99}
-            suffix="%"
-            icon={Shield}
-            color="emerald"
-            delay={600}
-          />
-        </div>
-      </div>
 
       {/* Footer Info */}
       <div className="flex items-center justify-between pt-4 border-t border-slate-800/50 text-xs text-slate-500 font-mono">
