@@ -1,0 +1,16 @@
+{
+  "name": "Mission Control",
+  "short_name": "Mission Control",
+  "description": "OpenClaw Mission Control Dashboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "/icons/mission-control-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
