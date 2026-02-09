@@ -54,14 +54,6 @@ function parseLastAction(content: string): string {
   return 'No recent action';
 }
 
-function extractDateFromFilename(filename: string): string {
-  const dateMatch = filename.match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (dateMatch) {
-    return `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}`;
-  }
-  return new Date().toISOString().split('T')[0];
-}
-
 app.get('/', async (c) => {
   try {
     const workspaceDir = process.env.WORKSPACE_DIR || '/home/openclaw/.openclaw/workspace';
@@ -71,7 +63,7 @@ app.get('/', async (c) => {
     let strategyContent = '';
     try {
       strategyContent = readFileSync(strategyPath, 'utf-8');
-    } catch (e) {
+    } catch {
       console.log('[trading] strategy.md not found');
     }
 
@@ -86,7 +78,7 @@ app.get('/', async (c) => {
       if (dateMatch) {
         lastUpdate = dateMatch[0];
       }
-    } catch (e) {
+    } catch {
       console.log('[trading] auto_trader_latest.md not found');
     }
 
@@ -132,30 +124,30 @@ app.get('/decisions', async (c) => {
 
     // Read auto_trader_runs.jsonl
     const runsPath = join(workspaceDir, 'trading', 'auto_trader_runs.jsonl');
-    let runs: any[] = [];
+    let runs: Array<Record<string, unknown>> = [];
     try {
       const content = readFileSync(runsPath, 'utf-8');
       runs = content.trim().split('\n').filter(Boolean).map(line => {
         try { return JSON.parse(line); } catch { return null; }
-      }).filter(Boolean);
-    } catch {}
+      }).filter((x): x is Record<string, unknown> => x !== null);
+    } catch { /* ignore */ }
 
     // Read market-report.jsonl (last N entries)
     const reportsPath = join(workspaceDir, 'trading', 'market-report.jsonl');
-    let reports: any[] = [];
+    let reports: Array<Record<string, unknown>> = [];
     try {
       const content = readFileSync(reportsPath, 'utf-8');
       reports = content.trim().split('\n').filter(Boolean).map(line => {
         try { return JSON.parse(line); } catch { return null; }
-      }).filter(Boolean);
-    } catch {}
+      }).filter((x): x is Record<string, unknown> => x !== null);
+    } catch { /* ignore */ }
 
     // Read latest markdown decision
     const latestPath = join(workspaceDir, 'trading', 'auto_trader_latest.md');
     let latestMarkdown = '';
     try {
       latestMarkdown = readFileSync(latestPath, 'utf-8');
-    } catch {}
+    } catch { /* ignore */ }
 
     // Combine runs and recent reports into a unified timeline
     const decisions = runs.map(r => ({

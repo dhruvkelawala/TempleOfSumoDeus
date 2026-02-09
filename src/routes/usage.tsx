@@ -16,10 +16,7 @@ import {
   ChevronUp,
   Search,
   Clock,
-  Flame,
-  MessageSquare,
-  Wrench,
-  ChevronRight
+  Flame
 } from 'lucide-react'
 import { useState, useMemo } from 'react'
 import { fetchUsage, formatCost, formatTokens, formatDateRange, type UsageResponse } from '@/lib/api'
